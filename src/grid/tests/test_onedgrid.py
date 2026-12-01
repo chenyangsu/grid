@@ -662,6 +662,14 @@ class TestOneDGrid(TestCase):
         assert_allclose(grid.points, points)
         assert_allclose(grid.weights, weights)
 
+    def test_log_exp_sinh_endpoint_singularity(self):
+        """Integrate exp(-x) / sqrt(x) without rounding grid points to zero."""
+        with pytest.warns(UserWarning, match="Using this quadrature require"):
+            grid = LogExpSinh(137, 0.1)
+
+        values = np.exp(-grid.points) / np.sqrt(grid.points)
+        assert_allclose(grid.integrate(values), np.sqrt(np.pi))
+
     def test_ExpExp(self):
         """Test for ExpExp rule."""
         # Test that Userwarning was raised when using ExpExp

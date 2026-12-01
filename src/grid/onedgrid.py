@@ -23,7 +23,7 @@
 import warnings
 
 import numpy as np
-from scipy.special import roots_chebyu, roots_genlaguerre
+from scipy.special import expit, roots_chebyu, roots_genlaguerre
 
 from grid.basegrid import OneDGrid
 
@@ -1179,9 +1179,9 @@ class LogExpSinh(OneDGrid):
             raise ValueError(f"npoints must be odd, given {npoints}")
         m = int((npoints - 1) / 2)
         k = np.arange(-m, m + 1)
-        points = np.log(np.exp(np.pi * np.sinh(k * h) / 2) + 1)
-        weights = np.exp(np.pi * np.sinh(k * h) / 2) * np.pi * h * np.cosh(k * h) / 2
-        weights /= np.exp(np.pi * np.sinh(k * h) / 2) + 1
+        argument = np.pi * np.sinh(k * h) / 2
+        points = np.logaddexp(0, argument)
+        weights = expit(argument) * np.pi * h * np.cosh(k * h) / 2
         super().__init__(points, weights, (0, np.inf))
 
 
